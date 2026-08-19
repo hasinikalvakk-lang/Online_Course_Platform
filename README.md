@@ -210,6 +210,30 @@ Password: 1234
 
 These sample credentials are initialized in `MainApp.java`.
 
+## 📸 Application Screenshots
+
+### Main Menu
+<img width="604" height="387" alt="image" src="https://github.com/user-attachments/assets/423eb2b7-e102-4a9f-a3e4-c02e8f82ed14" />
+
+### Student Login
+<img width="853" height="514" alt="image" src="https://github.com/user-attachments/assets/67c6d4da-07fc-4b54-8d20-382206d30e71" />
+
+
+### Student Menu
+<img width="1016" height="694" alt="image" src="https://github.com/user-attachments/assets/ce58f585-e10f-40ea-87da-a6f2ca78453e" />
+
+
+### Course Listing
+<img width="673" height="726" alt="image" src="https://github.com/user-attachments/assets/a950dd70-8ccf-46cd-af8d-028fd7c4fa6e" />
+
+
+### Instructor Menu
+<img width="601" height="432" alt="image" src="https://github.com/user-attachments/assets/f6613131-4c63-4297-a342-073a3cef1d25" />
+
+### Payment
+<img width="700" height="741" alt="image" src="https://github.com/user-attachments/assets/29978428-af8f-41dd-a4b1-dee6d6a9b476" />
+
+
 ## 📖 Example Courses
 
 The application starts with the following sample courses:
