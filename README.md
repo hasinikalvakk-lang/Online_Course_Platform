@@ -220,13 +220,21 @@ Contains the main application flow.
 Responsibilities include:
 
 Main menu
+
 Student login
+
 Instructor login
+
 Student menu
+
 Instructor menu
+
 Course operations
+
 Enrollment
+
 Payment simulation
+
 DBConnection.java
 
 Responsible for connecting the Java application to MySQL.
@@ -240,9 +248,13 @@ Represents a course.
 Contains:
 
 Course ID
+
 Course Name
+
 Price
+
 Instructor
+
 CourseManager.java
 
 Handles course-related operations.
@@ -250,10 +262,15 @@ Handles course-related operations.
 Functions include:
 
 Insert course
+
 Update course
+
 Delete course
+
 Fetch course
+
 Display courses
+
 Count courses
 
 Course data is managed using MySQL database operations.
@@ -365,17 +382,19 @@ Course price cannot be negative
        ▼
      MySQL Database
 💻 Technologies Used
-Technology	Purpose
-Java	Main programming language
-MySQL	Database
-JDBC	Database connectivity
-MySQL Connector/J	JDBC Driver
-Eclipse IDE	Development environment
-Java Collections	Data handling
-Scanner	User input
-OOP	Application design
-Git	Version control
-GitHub	Project collaboration and hosting
+| Technology        | Purpose                   |
+| ----------------- | ------------------------- |
+| Java              | Main programming language |
+| MySQL             | Database                  |
+| JDBC              | Database connectivity     |
+| MySQL Connector/J | JDBC Driver               |
+| Eclipse IDE       | Development environment   |
+| Java Collections  | Data handling             |
+| Scanner           | User input                |
+| OOP               | Application design        |
+| Git               | Version control           |
+| GitHub            | Project collaboration     |
+
 ▶️ How to Run
 1. Clone the Repository
 git clone https://github.com/hasinikalvakk-lang/Online_Course_Platform.git
@@ -590,29 +609,49 @@ Course cannot be null.
 This is an educational console-based project and currently has some limitations:
 
 No graphical user interface
+
 Basic authentication
+
 Passwords are not encrypted
+
 Payment gateway is simulated
+
 No real online payment integration
+
 Limited validation
+
 No administrator module
+
 Database credentials may need manual configuration
+
 🚀 Future Enhancements
 
 Possible improvements include:
 
 Develop a GUI using JavaFX
+
 Develop a web-based frontend
+
 Implement secure password hashing
+
 Add administrator functionality
+
 Add search and filtering
+
 Add instructor-specific course ownership
+
 Implement real payment gateway integration
+
 Add advanced course progress tracking
+
 Add email notifications
+
 Add course certificates
+
 Create REST APIs using Spring Boot
+
 Deploy the application to the cloud
+
 🎯 Learning Objectives
 
 This project demonstrates how different Java concepts can work together in a practical application.
@@ -620,17 +659,29 @@ This project demonstrates how different Java concepts can work together in a pra
 The main learning objectives include:
 
 Understanding Object-Oriented Programming
+
 Applying inheritance and abstraction
+
 Implementing interfaces and polymorphism
+
 Using method overloading and overriding
+
 Working with composition
+
 Implementing custom exceptions
+
 Performing CRUD operations
+
 Connecting Java applications with MySQL
+
 Using JDBC
+
 Working with PreparedStatement
+
 Working with ResultSet
+
 Building menu-driven applications
+
 Using Git and GitHub for collaboration
 
 👩‍💻 Team Members
@@ -649,6 +700,7 @@ Chundu Mrudula
 Gundelli Varshitha
 
 E SaiRakshitha
+
 B.Tech – Computer Science Engineering
 
 🤝 Collaboration
