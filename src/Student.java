@@ -5,6 +5,7 @@ public class Student extends User {
 
     // Composition:
     // Student HAS-A Address
+
     public Student(String name,
                    int age,
                    String userId,
@@ -22,10 +23,10 @@ public class Student extends User {
     public Student(Student s) {
 
         super(
-                s.getName(),
-                s.getAge(),
-                s.getUserId(),
-                s.getPassword()
+            s.getName(),
+            s.getAge(),
+            s.getUserId(),
+            s.getPassword()
         );
 
         this.courseName = s.courseName;
@@ -71,17 +72,17 @@ public class Student extends User {
         public void displayProgress() {
 
             System.out.println(
-                    "Progress: "
-                    + completedLessons
-                    + "/"
-                    + totalLessons
-                    + " lessons"
+                "Progress: " +
+                completedLessons +
+                "/" +
+                totalLessons +
+                " lessons"
             );
 
             System.out.println(
-                    "Completion: "
-                    + percentage()
-                    + "%"
+                "Completion: " +
+                percentage() +
+                "%"
             );
         }
     }

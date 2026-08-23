@@ -4,97 +4,106 @@ import java.util.Scanner;
 
 public class MainApp {
 
-    static Scanner scanner = new Scanner(System.in);
+    static Scanner scanner =
+            new Scanner(System.in);
 
     static CourseManager courseManager =
             new CourseManager();
+    static EnrollmentManager enrollmentManager =
+            new EnrollmentManager();
 
     static List<User> users =
             new ArrayList<>();
 
     public static void main(String[] args) {
+    	DBConnection.getConnection();
 
         System.out.println(
-                "=========================================="
+            "=========================================="
         );
 
         System.out.println(
-                "       ONLINE COURSE PLATFORM"
+            "       ONLINE COURSE PLATFORM"
         );
 
         System.out.println(
-                "=========================================="
+            "=========================================="
         );
 
         // Creating Address
         Address address =
                 new Address(
-                        "Warangal",
-                        "Telangana",
-                        "506001"
+                    "Warangal",
+                    "Telangana",
+                    "506001"
                 );
 
         // Creating Student
         Student student =
                 new Student(
-                        "Manognya",
-                        21,
-                        "S101",
-                        "1234",
-                        "Java",
-                        address
+                    "Manognya",
+                    21,
+                    "S101",
+                    "1234",
+                    "Java",
+                    address
                 );
 
         // Creating Instructor
         Instructor instructor =
                 new Instructor(
-                        "Ravi",
-                        35,
-                        "I101",
-                        "1234",
-                        "Java Programming"
+                    "Ravi",
+                    35,
+                    "I101",
+                    "1234",
+                    "Java Programming"
                 );
 
         users.add(student);
         users.add(instructor);
+        UserManager userManager = new UserManager();
 
-        // Creating sample courses
+        userManager.insertUser(student);
+        userManager.insertUser(instructor);
+
+        // Creating sample course
+     // Creating sample courses
         try {
 
             courseManager.insert(
-                    "Java Programming",
-                    500,
-                    instructor
+                "Java Programming",
+                500,
+                instructor
             );
 
             courseManager.insert(
-                    "Python Programming",
-                    600,
-                    instructor
+                "Python Programming",
+                600,
+                instructor
             );
 
             courseManager.insert(
-                    "Web Development",
-                    800,
-                    instructor
+                "Web Development",
+                800,
+                instructor
             );
 
             courseManager.insert(
-                    "Database Management",
-                    700,
-                    instructor
+                "Database Management",
+                700,
+                instructor
             );
 
             courseManager.insert(
-                    "Data Structures",
-                    900,
-                    instructor
+                "Data Structures",
+                900,
+                instructor
             );
 
         } catch (InvalidCourseException e) {
 
             System.out.println(
-                    "Error: " + e.getMessage()
+                "Error: " + e.getMessage()
             );
         }
 
@@ -110,62 +119,56 @@ public class MainApp {
         while (true) {
 
             System.out.println(
-                    "\n========== MAIN MENU =========="
+                "\n========== MAIN MENU =========="
             );
 
             System.out.println(
-                    "1. Student Login"
+                "1. Student Login"
             );
 
             System.out.println(
-                    "2. Instructor Login"
+                "2. Instructor Login"
             );
 
             System.out.println(
-                    "3. View Courses"
+                "3. View Courses"
             );
 
+        
+
             System.out.println(
-                    "4. Exit"
+                "4. Exit"
             );
 
             System.out.print(
-                    "Enter choice: "
+                "Enter choice: "
             );
 
             int choice =
                     Integer.parseInt(
-                            scanner.nextLine()
+                        scanner.nextLine()
                     );
 
             switch (choice) {
 
-                case 1:
-                    studentLogin();
-                    break;
+            case 1:
+                studentLogin();
+                break;
 
-                case 2:
-                    instructorLogin();
-                    break;
+            case 2:
+                instructorLogin();
+                break;
 
-                case 3:
-                    courseManager.displayCourses();
-                    break;
+            case 3:
+                courseManager.displayCourses();
+                break;
 
-                case 4:
+            case 4:
+                System.out.println("Thank you for using Online Course Platform!");
+                return;
 
-                    System.out.println(
-                            "Thank you for using Online Course Platform!"
-                    );
-
-                    return;
-
-                default:
-
-                    System.out.println(
-                            "Invalid choice."
-                    );
-            }
+            default:
+                System.out.println("Invalid choice.");            }
         }
     }
 
@@ -176,18 +179,18 @@ public class MainApp {
     static void studentLogin() {
 
         System.out.println(
-                "\n------ STUDENT LOGIN ------"
+            "\n------ STUDENT LOGIN ------"
         );
 
         System.out.print(
-                "User ID: "
+            "User ID: "
         );
 
         String id =
                 scanner.nextLine();
 
         System.out.print(
-                "Password: "
+            "Password: "
         );
 
         String password =
@@ -198,7 +201,7 @@ public class MainApp {
             if (user instanceof Student) {
 
                 if (user.getUserId().equals(id)
-                        &&
+                    &&
                     user.login(password)) {
 
                     Student student =
@@ -212,7 +215,7 @@ public class MainApp {
         }
 
         System.out.println(
-                "Invalid Student login."
+            "Invalid Student login."
         );
     }
 
@@ -223,18 +226,18 @@ public class MainApp {
     static void instructorLogin() {
 
         System.out.println(
-                "\n------ INSTRUCTOR LOGIN ------"
+            "\n------ INSTRUCTOR LOGIN ------"
         );
 
         System.out.print(
-                "User ID: "
+            "User ID: "
         );
 
         String id =
                 scanner.nextLine();
 
         System.out.print(
-                "Password: "
+            "Password: "
         );
 
         String password =
@@ -245,7 +248,7 @@ public class MainApp {
             if (user instanceof Instructor) {
 
                 if (user.getUserId().equals(id)
-                        &&
+                    &&
                     user.login(password)) {
 
                     Instructor instructor =
@@ -259,7 +262,7 @@ public class MainApp {
         }
 
         System.out.println(
-                "Invalid Instructor login."
+            "Invalid Instructor login."
         );
     }
 
@@ -272,40 +275,43 @@ public class MainApp {
         while (true) {
 
             System.out.println(
-                    "\n====== STUDENT MENU ======"
+                "\n====== STUDENT MENU ======"
             );
 
             System.out.println(
-                    "1. View Profile"
+                "1. View Profile"
             );
 
             System.out.println(
-                    "2. View Courses"
+                "2. View Courses"
             );
 
             System.out.println(
-                    "3. Enroll in Course"
+                "3. Enroll in Course"
             );
 
             System.out.println(
-                    "4. Make Payment"
+                "4. Make Payment"
             );
 
             System.out.println(
-                    "5. View Progress"
+                "5. View Progress"
             );
+            System.out.println(
+                    "6. Update Progress"
+                );
 
             System.out.println(
-                    "6. Logout"
+                "7. Logout"
             );
 
             System.out.print(
-                    "Enter choice: "
+                "Enter choice: "
             );
 
             int choice =
                     Integer.parseInt(
-                            scanner.nextLine()
+                        scanner.nextLine()
                     );
 
             switch (choice) {
@@ -313,7 +319,7 @@ public class MainApp {
                 case 1:
 
                     System.out.println(
-                            "\n" + student.getDetails()
+                        "\n" + student.getDetails()
                     );
 
                     break;
@@ -338,24 +344,43 @@ public class MainApp {
 
                 case 5:
 
-                    Student.Progress progress =
-                            student.new Progress(
-                                    3,
-                                    5
-                            );
-
-                    progress.displayProgress();
+                    enrollmentManager.displayEnrollments(
+                            student.getUserId()
+                    );
 
                     break;
 
                 case 6:
 
+                    System.out.print("Enter Course ID: ");
+
+                    int courseId = Integer.parseInt(
+                            scanner.nextLine()
+                    );
+
+                    System.out.print(
+                            "Enter Progress (0 - 100): "
+                    );
+
+                    double progress = Double.parseDouble(
+                            scanner.nextLine()
+                    );
+
+                    enrollmentManager.updateProgress(
+                            student.getUserId(),
+                            courseId,
+                            progress
+                    );
+
+                    break;
+
+                case 7:
                     return;
 
                 default:
 
                     System.out.println(
-                            "Invalid choice."
+                        "Invalid choice."
                     );
             }
         }
@@ -371,40 +396,40 @@ public class MainApp {
         while (true) {
 
             System.out.println(
-                    "\n====== INSTRUCTOR MENU ======"
+                "\n====== INSTRUCTOR MENU ======"
             );
 
             System.out.println(
-                    "1. View Profile"
+                "1. View Profile"
             );
 
             System.out.println(
-                    "2. Create Course"
+                "2. Create Course"
             );
 
             System.out.println(
-                    "3. View Courses"
+                "3. View Courses"
             );
 
             System.out.println(
-                    "4. Update Course"
+                "4. Update Course"
             );
 
             System.out.println(
-                    "5. Delete Course"
+                "5. Delete Course"
             );
 
             System.out.println(
-                    "6. Logout"
+                "6. Logout"
             );
 
             System.out.print(
-                    "Enter choice: "
+                "Enter choice: "
             );
 
             int choice =
                     Integer.parseInt(
-                            scanner.nextLine()
+                        scanner.nextLine()
                     );
 
             switch (choice) {
@@ -412,8 +437,8 @@ public class MainApp {
                 case 1:
 
                     System.out.println(
-                            "\n" +
-                            instructor.getDetails()
+                        "\n" +
+                        instructor.getDetails()
                     );
 
                     break;
@@ -443,13 +468,12 @@ public class MainApp {
                     break;
 
                 case 6:
-
                     return;
 
                 default:
 
                     System.out.println(
-                            "Invalid choice."
+                        "Invalid choice."
                     );
             }
         }
@@ -463,38 +487,38 @@ public class MainApp {
             Instructor instructor) {
 
         System.out.print(
-                "Enter Course Name: "
+            "Enter Course Name: "
         );
 
         String name =
                 scanner.nextLine();
 
         System.out.print(
-                "Enter Course Price: "
+            "Enter Course Price: "
         );
 
         double price =
                 Double.parseDouble(
-                        scanner.nextLine()
+                    scanner.nextLine()
                 );
 
         try {
 
             courseManager.insert(
-                    name,
-                    price,
-                    instructor
+                name,
+                price,
+                instructor
             );
 
             System.out.println(
-                    "Course created successfully!"
+                "Course created successfully!"
             );
 
         } catch (InvalidCourseException e) {
 
             System.out.println(
-                    "Error: " +
-                    e.getMessage()
+                "Error: " +
+                e.getMessage()
             );
         }
     }
@@ -511,10 +535,9 @@ public class MainApp {
                 "\nEnter Course ID: "
         );
 
-        int id =
-                Integer.parseInt(
-                        scanner.nextLine()
-                );
+        int id = Integer.parseInt(
+                scanner.nextLine()
+        );
 
         Course course =
                 courseManager.fetch(id);
@@ -528,10 +551,9 @@ public class MainApp {
             return;
         }
 
-        System.out.println(
-                student.getName() +
-                " enrolled in " +
-                course.getCourseName()
+        enrollmentManager.enrollStudent(
+                student.getUserId(),
+                id
         );
     }
 
@@ -544,12 +566,12 @@ public class MainApp {
         courseManager.displayCourses();
 
         System.out.print(
-                "\nEnter Course ID: "
+            "\nEnter Course ID: "
         );
 
         int id =
                 Integer.parseInt(
-                        scanner.nextLine()
+                    scanner.nextLine()
                 );
 
         Course course =
@@ -558,7 +580,7 @@ public class MainApp {
         if (course == null) {
 
             System.out.println(
-                    "Course not found."
+                "Course not found."
             );
 
             return;
@@ -571,15 +593,15 @@ public class MainApp {
                     public void pay(double amount) {
 
                         System.out.println(
-                                "Processing payment..."
+                            "Processing payment..."
                         );
 
                         System.out.println(
-                                "Amount: ₹" + amount
+                            "Amount: ₹" + amount
                         );
 
                         System.out.println(
-                                "Payment Successful!"
+                            "Payment Successful!"
                         );
                     }
                 };
@@ -598,12 +620,12 @@ public class MainApp {
         courseManager.displayCourses();
 
         System.out.print(
-                "\nEnter Course ID: "
+            "\nEnter Course ID: "
         );
 
         int id =
                 Integer.parseInt(
-                        scanner.nextLine()
+                    scanner.nextLine()
                 );
 
         Course course =
@@ -612,26 +634,26 @@ public class MainApp {
         if (course == null) {
 
             System.out.println(
-                    "Course not found."
+                "Course not found."
             );
 
             return;
         }
 
         System.out.print(
-                "Enter new course name: "
+            "Enter new course name: "
         );
 
         String name =
                 scanner.nextLine();
 
         System.out.print(
-                "Enter new price: "
+            "Enter new price: "
         );
 
         double price =
                 Double.parseDouble(
-                        scanner.nextLine()
+                    scanner.nextLine()
                 );
 
         course.setCourseName(name);
@@ -640,7 +662,7 @@ public class MainApp {
         courseManager.update(course);
 
         System.out.println(
-                "Course updated successfully!"
+            "Course updated successfully!"
         );
     }
 
@@ -653,18 +675,18 @@ public class MainApp {
         courseManager.displayCourses();
 
         System.out.print(
-                "\nEnter Course ID: "
+            "\nEnter Course ID: "
         );
 
         int id =
                 Integer.parseInt(
-                        scanner.nextLine()
+                    scanner.nextLine()
                 );
 
         courseManager.delete(id);
 
         System.out.println(
-                "Course deleted successfully!"
+            "Course deleted successfully!"
         );
     }
 }
