@@ -1,67 +1,170 @@
 # 🎓 Online Course Platform
 
-A **console-based Online Course Platform developed in Java** to demonstrate core Object-Oriented Programming (OOP) concepts through a simple course management system.
+A **console-based Online Course Platform developed in Java with MySQL database integration**. This project demonstrates core **Object-Oriented Programming (OOP)** concepts along with **JDBC database connectivity** and CRUD operations.
 
-The project provides separate menus for **Students and Instructors**, allowing users to log in, view courses, enroll in courses, make payments, track progress, and manage courses.
+The platform provides separate functionalities for **Students and Instructors**, allowing users to log in, view courses, enroll in courses, make payments, track progress, and manage courses.
+
+---
 
 ## 📌 Project Overview
 
-The Online Course Platform simulates a basic learning management system through a command-line interface.
+The Online Course Platform simulates a basic Learning Management System (LMS) through a command-line interface.
 
 The application includes:
 
-* Student and Instructor login
-* Course viewing and management
-* Student course enrollment
-* Payment processing simulation
-* Student progress tracking
-* Course creation, updating, and deletion
-* Profile information display
-* Input validation and custom exception handling
+- Student and Instructor login
+- User profile viewing
+- Course viewing and management
+- Student course enrollment
+- Payment processing simulation
+- Student progress tracking
+- Course creation, updating, and deletion
+- Input validation and custom exception handling
+- MySQL database integration using JDBC
+- Persistent storage of users, courses, and enrollments
 
-The project was designed primarily to practice and demonstrate **Java OOP concepts** in a practical application.
+The project was designed to demonstrate how **Java OOP concepts and database connectivity** can be combined to build a practical application.
 
-## ✨ Features
+---
 
-### 👨‍🎓 Student
+# ✨ Features
+
+## 👨‍🎓 Student
 
 After logging in, a student can:
 
-1. View profile
-2. View available courses
-3. Enroll in a course
-4. Make a payment
-5. View learning progress
-6. Logout
+1. View Profile
+2. View Available Courses
+3. Enroll in a Course
+4. Make a Payment
+5. View Learning Progress
+6. View Enrolled Courses
+7. Logout
 
-### 👨‍🏫 Instructor
+---
+
+## 👨‍🏫 Instructor
 
 After logging in, an instructor can:
 
-1. View profile
-2. Create a course
-3. View courses
-4. Update a course
-5. Delete a course
+1. View Profile
+2. Create a Course
+3. View Courses
+4. Update a Course
+5. Delete a Course
 6. Logout
 
-### 📚 Course Management
+---
 
-The platform supports:
+# 📚 Course Management
 
-* Adding courses
-* Viewing courses
-* Updating course details
-* Deleting courses
-* Fetching courses using Course ID
-* Course price validation
-* Course name validation
+The platform supports complete course management operations.
 
-The application starts with sample courses including **Java Programming, Python Programming, Web Development, Database Management, and Data Structures**.
+### Operations
 
-## 🧩 OOP Concepts Demonstrated
+- Add new courses
+- View available courses
+- Update course details
+- Delete courses
+- Fetch courses using Course ID
+- Validate course names
+- Validate course prices
+- Store course information in MySQL
 
-This project focuses on applying Java OOP concepts in a practical way.
+The project implements CRUD operations using JDBC:
+
+| Operation | Description |
+|---|---|
+| Create | Add a new course |
+| Read | View or fetch courses |
+| Update | Modify course details |
+| Delete | Remove a course |
+
+---
+
+# 🗄️ Database Integration
+
+The application is connected to a **MySQL database using JDBC**.
+
+The database provides persistent storage for:
+
+- Users
+- Students
+- Instructors
+- Courses
+- Enrollments
+
+### Database Tables
+
+#### 👤 Users
+
+Stores user information such as:
+
+- User ID
+- Name
+- Age
+- Password
+- Role
+- Specialization
+- Address details
+
+#### 📚 Courses
+
+Stores:
+
+- Course ID
+- Course Name
+- Price
+- Instructor ID
+
+#### 📝 Enrollments
+
+Stores:
+
+- Enrollment ID
+- Student ID
+- Course ID
+- Learning Progress
+
+---
+
+# 🔗 JDBC Connectivity
+
+The project uses **MySQL Connector/J** to connect the Java application with the MySQL database.
+
+### Database Connection Flow
+
+Java Application
+       │
+       ▼
+ DBConnection.java
+       │
+       ▼
+ JDBC Driver
+       │
+       ▼
+ MySQL Server
+       │
+       ▼
+Online Course Platform Database
+The DBConnection.java class is responsible for establishing the connection between Java and MySQL.
+
+Example connection details:
+
+Connection con = DBConnection.getConnection();
+
+The application uses:
+
+Connection
+PreparedStatement
+ResultSet
+SQLException
+
+to perform database operations.
+
+🧩 OOP Concepts Demonstrated
+
+This project focuses on applying Java OOP concepts in a practical application.
 
 | Concept                       | Implementation                                 |
 | ----------------------------- | ---------------------------------------------- |
@@ -79,234 +182,493 @@ This project focuses on applying Java OOP concepts in a practical way.
 | **Copy Constructor**          | Copy constructor in `Student`                  |
 | **Custom Exception**          | `InvalidCourseException`                       |
 | **equals() Overriding**       | Student comparison using User ID               |
+| **JDBC**                      | Java-MySQL database connectivity               |
+| **CRUD Operations**           | Create, Read, Update and Delete using MySQL    |
 
-For example, `Student` and `Instructor` inherit common user information from `User`, while providing their own role and details implementations.
 
-## 🏗️ Project Structure
+For example, Student and Instructor inherit common information from User, while providing their own implementations for roles and details.
 
-```text
+🏗️ Project Structure
 OnlineCoursePlatform/
 │
-├── Address.java
-├── Course.java
-├── CourseManager.java
-├── CourseOperations.java
-├── Instructor.java
-├── InvalidCourseException.java
-├── MainApp.java
-├── PaymentGateway.java
-├── Person.java
-├── Student.java
-└── User.java
-```
+├── src/
+│   │
+│   ├── Address.java
+│   ├── Course.java
+│   ├── CourseManager.java
+│   ├── CourseOperations.java
+│   ├── DBConnection.java
+│   ├── EnrollmentManager.java
+│   ├── Instructor.java
+│   ├── InvalidCourseException.java
+│   ├── MainApp.java
+│   ├── PaymentGateway.java
+│   ├── Person.java
+│   ├── Student.java
+│   ├── User.java
+│   └── UserManager.java
+│
+├── mysql-connector-j-8.x.x.jar
+│
+└── README.md
+📂 Important Classes
+MainApp.java
 
-### Important Classes
+Contains the main application flow.
 
-**`MainApp.java`**
-Contains the main application flow, login system, menus, enrollment, payment, and course operations.
+Responsibilities include:
 
-**`Course.java`**
-Represents a course with its ID, name, price, and instructor.
+Main menu
+Student login
+Instructor login
+Student menu
+Instructor menu
+Course operations
+Enrollment
+Payment simulation
+DBConnection.java
 
-**`CourseManager.java`**
-Handles course insertion, updating, deletion, fetching, and displaying courses.
+Responsible for connecting the Java application to MySQL.
 
-**`User.java`**
-Provides common user information and login functionality.
+It provides a reusable database connection for the application.
 
-**`Student.java`**
-Represents students and includes course information, address, and progress tracking.
+Course.java
 
-**`Instructor.java`**
-Represents instructors and their specialization.
+Represents a course.
 
-**`CourseOperations.java`**
-Defines course management operations through an interface.
+Contains:
 
-**`PaymentGateway.java`**
-Defines the payment operation and a default payment message.
+Course ID
+Course Name
+Price
+Instructor
+CourseManager.java
 
-**`InvalidCourseException.java`**
-Custom exception used for invalid course data.
+Handles course-related operations.
 
-## 🔄 Application Flow
+Functions include:
 
-```text
-                  ┌──────────────────────┐
-                  │      MainApp         │
-                  └──────────┬───────────┘
-                             │
-                       Main Menu
-                             │
-            ┌────────────────┼────────────────┐
-            │                │                │
-            ▼                ▼                ▼
-      Student Login    Instructor Login   View Courses
-            │                │
-            ▼                ▼
-     Student Menu      Instructor Menu
-            │                │
-     ┌──────┼──────┐   ┌─────┼──────────┐
-     │      │      │   │     │          │
-   View   Enroll  Pay Create Update   Delete
-  Profile Course Course Course Course  Course
-            │
-            ▼
-       View Progress
-```
+Insert course
+Update course
+Delete course
+Fetch course
+Display courses
+Count courses
 
-## 💻 Technologies Used
+Course data is managed using MySQL database operations.
 
-* **Language:** Java
-* **Application Type:** Console-based application
-* **Data Structure:** Java `ArrayList`
-* **Input:** `Scanner`
-* **OOP:** Classes, inheritance, abstraction, interfaces, polymorphism
-* **Exception Handling:** Custom checked exception
+UserManager.java
 
-The course manager stores courses using a Java `List` backed by an `ArrayList`.
+Handles user-related database operations.
 
-## ▶️ How to Run
+Functions may include:
 
-### 1. Clone the repository
+Fetching users
+Student login
+Instructor login
+Retrieving user information
+EnrollmentManager.java
 
-```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
+Handles student course enrollment.
 
-### 2. Open the project
+Responsibilities include:
 
-Open the project folder in **VS Code**, **IntelliJ IDEA**, **Eclipse**, or another Java IDE.
+Enrolling students
+Storing enrollment information
+Viewing enrolled courses
+Managing learning progress
+User.java
 
-### 3. Compile the Java files
+Provides common user information and functionality.
 
-```bash
-javac *.java
-```
+Common properties include:
 
-### 4. Run the application
+Name
+Age
+User ID
+Password
+Student.java
 
-```bash
-java MainApp
-```
+Represents a student.
 
-## 🔐 Sample Login Credentials
+Features include:
 
-The application contains sample users for demonstration.
+Course information
+Address
+Learning progress
+Copy constructor
+equals() overriding
+Instructor.java
 
-### Student
+Represents an instructor.
 
-```text
+Contains:
+
+Instructor details
+Specialization
+Course management functionality
+Address.java
+
+Represents a student's address.
+
+This demonstrates composition, where a Student HAS-A Address.
+
+CourseOperations.java
+
+Defines course management operations using an interface.
+
+Methods include:
+
+insert()
+update()
+delete()
+fetch()
+PaymentGateway.java
+
+Defines payment functionality.
+
+Payment processing is currently simulated.
+
+InvalidCourseException.java
+
+Custom exception used to validate invalid course data.
+
+Examples:
+
+Course cannot be null
+Course name cannot be empty
+Course price cannot be negative
+🔄 Application Flow
+                    ┌──────────────────────┐
+                    │       MainApp        │
+                    └──────────┬───────────┘
+                               │
+                         Main Menu
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              ▼                ▼                ▼
+       Student Login    Instructor Login   View Courses
+              │                │
+              ▼                ▼
+        Student Menu      Instructor Menu
+              │                │
+       ┌──────┼──────┐    ┌────┼───────────┐
+       │      │      │    │    │           │
+     View   Enroll  Pay  Create Update    Delete
+    Profile Course Course Course Course   Course
+       │
+       ▼
+  View Progress
+       │
+       ▼
+     MySQL Database
+💻 Technologies Used
+Technology	Purpose
+Java	Main programming language
+MySQL	Database
+JDBC	Database connectivity
+MySQL Connector/J	JDBC Driver
+Eclipse IDE	Development environment
+Java Collections	Data handling
+Scanner	User input
+OOP	Application design
+Git	Version control
+GitHub	Project collaboration and hosting
+▶️ How to Run
+1. Clone the Repository
+git clone https://github.com/hasinikalvakk-lang/Online_Course_Platform.git
+2. Open the Project
+
+Open the project in:
+
+Eclipse IDE
+IntelliJ IDEA
+VS Code
+3. Create the MySQL Database
+
+Open MySQL Workbench and create the required database.
+
+Example:
+
+CREATE DATABASE online_course_platform;
+
+Then select the database:
+
+USE online_course_platform;
+
+Create the required tables:
+
+users
+courses
+enrollments
+4. Add MySQL Connector/J
+
+Download and add the MySQL Connector/J .jar file to the project build path.
+
+In Eclipse:
+
+Right Click Project
+        ↓
+Build Path
+        ↓
+Configure Build Path
+        ↓
+Libraries
+        ↓
+Add External JARs
+        ↓
+Select mysql-connector-j.jar
+5. Configure Database Connection
+
+Open:
+
+DBConnection.java
+
+Configure your MySQL credentials.
+
+Example:
+
+private static final String URL =
+        "jdbc:mysql://localhost:3306/online_course_platform";
+
+private static final String USER = "root";
+
+private static final String PASSWORD = "your_password";
+
+Replace:
+
+your_password
+
+with your MySQL password.
+
+6. Run the Application
+
+Run:
+
+MainApp.java
+
+The console will display the main menu.
+
+🔐 Sample Login Credentials
+
+The database contains sample users for demonstration.
+
+👨‍🎓 Student
 User ID: S101
 Password: 1234
-```
-
-### Instructor
-
-```text
+👨‍🏫 Instructor
 User ID: I101
 Password: 1234
-```
 
-These sample credentials are initialized in `MainApp.java`.
+Login credentials depend on the data available in the MySQL database.
 
-## 📸 Application Screenshots
+📸 Application Screenshots
+Main Menu
+<img width="604" height="387" alt="Main Menu" src="https://github.com/user-attachments/assets/423eb2b7-e102-4a9f-a3e4-c02e8f82ed14" />
+Student Login
+<img width="853" height="514" alt="Student Login" src="https://github.com/user-attachments/assets/67c6d4da-07fc-4b54-8d20-382206d30e71" />
+Student Menu
+<img width="1016" height="694" alt="Student Menu" src="https://github.com/user-attachments/assets/ce58f585-e10f-40ea-87da-a6f2ca78453e" />
+Course Listing
+<img width="673" height="726" alt="Course Listing" src="https://github.com/user-attachments/assets/a950dd70-8ccf-46cd-af8d-028fd7c4fa6e" />
+Instructor Menu
+<img width="601" height="432" alt="Instructor Menu" src="https://github.com/user-attachments/assets/f6613131-4c63-4297-a342-073a3cef1d25" />
+Payment
+<img width="700" height="741" alt="Payment" src="https://github.com/user-attachments/assets/29978428-af8f-41dd-a4b1-dee6d6a9b476" />
+📚 Example Courses
 
-### Main Menu
-<img width="604" height="387" alt="image" src="https://github.com/user-attachments/assets/423eb2b7-e102-4a9f-a3e4-c02e8f82ed14" />
+The platform contains example courses such as:
 
-### Student Login
-<img width="853" height="514" alt="image" src="https://github.com/user-attachments/assets/67c6d4da-07fc-4b54-8d20-382206d30e71" />
+Course	Price
+Java Programming	₹500
+Python Programming	₹600
+Web Development	₹800
+Database Management	₹700
+Data Structures	₹900
 
+Course information is stored and retrieved from the MySQL database.
 
-### Student Menu
-<img width="1016" height="694" alt="image" src="https://github.com/user-attachments/assets/ce58f585-e10f-40ea-87da-a6f2ca78453e" />
+📝 Course Enrollment
 
+Students can enroll in available courses.
 
-### Course Listing
-<img width="673" height="726" alt="image" src="https://github.com/user-attachments/assets/a950dd70-8ccf-46cd-af8d-028fd7c4fa6e" />
+The enrollment process stores information in the database:
 
+Student
+   │
+   ▼
+Select Course
+   │
+   ▼
+EnrollmentManager
+   │
+   ▼
+Enrollments Table
+   │
+   ▼
+Enrollment Successful
 
-### Instructor Menu
-<img width="601" height="432" alt="image" src="https://github.com/user-attachments/assets/f6613131-4c63-4297-a342-073a3cef1d25" />
+Each enrollment can store:
 
-### Payment
-<img width="700" height="741" alt="image" src="https://github.com/user-attachments/assets/29978428-af8f-41dd-a4b1-dee6d6a9b476" />
+Enrollment ID
+Student ID
+Course ID
+Learning Progress
+💳 Payment
 
+The payment functionality is currently implemented as a simulation.
 
-## 📖 Example Courses
+When a student selects a course for payment:
 
-The application starts with the following sample courses:
+The course is selected
+Course price is displayed
+Payment success message is shown
 
-| Course              | Price |
-| ------------------- | ----: |
-| Java Programming    |  ₹500 |
-| Python Programming  |  ₹600 |
-| Web Development     |  ₹800 |
-| Database Management |  ₹700 |
-| Data Structures     |  ₹900 |
+Example:
 
-## 💳 Payment
+Course: Java Programming
+Amount: ₹500
 
-The payment functionality is implemented as a **simulation** rather than a real payment gateway.
+Payment processed successfully!
 
-When a student selects a course for payment, the application displays the course price and a successful payment message.
+No real payment gateway is currently integrated.
 
-## ⚠️ Current Limitations
+🗄️ Database Operations
 
-This is an educational console-based project, so it has some limitations:
+The project performs database operations using JDBC.
 
-* No graphical user interface
-* No database integration
-* Data is stored only during program execution
-* Payment is simulated
-* No real online payment integration
-* No real-time course progress storage
-* Basic authentication for demonstration purposes
+Insert Course
+Java Application
+      ↓
+PreparedStatement
+      ↓
+INSERT INTO courses
+      ↓
+MySQL Database
+Fetch Course
+Java Application
+      ↓
+SELECT Query
+      ↓
+ResultSet
+      ↓
+Course Object
+Update Course
+Java Application
+      ↓
+UPDATE courses
+      ↓
+MySQL Database
+Delete Course
+Java Application
+      ↓
+DELETE FROM courses
+      ↓
+MySQL Database
+🔒 Exception Handling
 
-## 🚀 Future Enhancements
+The project handles exceptions such as:
+
+Invalid course information
+Database connection errors
+SQL exceptions
+Invalid user input
+
+Custom exception:
+
+InvalidCourseException
+
+Example validation:
+
+Course name cannot be empty.
+Course price cannot be negative.
+Course cannot be null.
+⚠️ Current Limitations
+
+This is an educational console-based project and currently has some limitations:
+
+No graphical user interface
+Basic authentication
+Passwords are not encrypted
+Payment gateway is simulated
+No real online payment integration
+Limited validation
+No administrator module
+Database credentials may need manual configuration
+🚀 Future Enhancements
 
 Possible improvements include:
 
-* Add a GUI or web-based frontend
-* Connect the application to MySQL or MongoDB
-* Add persistent user and course data
-* Implement secure password handling
-* Add real course completion tracking
-* Add instructor-specific course ownership
-* Integrate a real payment service
-* Add search and filtering for courses
-* Add administrator functionality
+Develop a GUI using JavaFX
+Develop a web-based frontend
+Implement secure password hashing
+Add administrator functionality
+Add search and filtering
+Add instructor-specific course ownership
+Implement real payment gateway integration
+Add advanced course progress tracking
+Add email notifications
+Add course certificates
+Create REST APIs using Spring Boot
+Deploy the application to the cloud
+🎯 Learning Objectives
 
-## 🎯 Learning Objectives
+This project demonstrates how different Java concepts can work together in a practical application.
 
-This project helped demonstrate how Java OOP concepts can be combined to build a small real-world-style application.
+The main learning objectives include:
 
-The main objectives were:
-
-* Understand object-oriented design
-* Apply inheritance and abstraction
-* Practice interfaces and polymorphism
-* Implement CRUD operations
-* Handle exceptions
-* Work with collections
-* Build a menu-driven console application
-* Understand relationships between Java classes
-
-## 👩‍💻 Team Members
-  Manognya Donthi
-  Kalva Hasini
-  Archana Bhashaveni
-  Chintala Hasini
-  Andhe SindhuPriya
-  Chundu Mrudula
-  Gundelli Varshitha
-  E SaiRakshitha
-
+Understanding Object-Oriented Programming
+Applying inheritance and abstraction
+Implementing interfaces and polymorphism
+Using method overloading and overriding
+Working with composition
+Implementing custom exceptions
+Performing CRUD operations
+Connecting Java applications with MySQL
+Using JDBC
+Working with PreparedStatement
+Working with ResultSet
+Building menu-driven applications
+Using Git and GitHub for collaboration
+👩‍💻 Team Members
+Manognya Donthi
+Kalva Hasini
+Archana Bhashaveni
+Chintala Hasini
+Andhe SindhuPriya
+Chundu Mrudula
+Gundelli Varshitha
+E SaiRakshitha
 B.Tech – Computer Science Engineering
+🤝 Collaboration
 
-Aspiring Software Engineer
+This project is developed as a collaborative academic project using:
 
----
+Git
+GitHub
+Shared repository contributions
+
+Each team member can contribute features, improvements, and database integration through commits and pull requests.
+
+⭐ Conclusion
+
+The Online Course Platform demonstrates the integration of Java OOP concepts with MySQL database connectivity in a practical console-based application.
+
+The project combines:
+
+Java OOP
+     +
+JDBC
+     +
+MySQL
+     +
+CRUD Operations
+     +
+Git & GitHub
+     =
+Online Course Platform
+
+This project provides a strong foundation for understanding how object-oriented applications can interact with databases and can be extended into a complete Learning Management System in the future.
 
 ⭐ If you found this project useful, consider giving the repository a star!
