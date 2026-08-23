@@ -184,10 +184,10 @@ This project focuses on applying Java OOP concepts in a practical application.
 | **equals() Overriding**       | Student comparison using User ID               |
 | **JDBC**                      | Java-MySQL database connectivity               |
 | **CRUD Operations**           | Create, Read, Update and Delete using MySQL    |
-
+---
 
 For example, Student and Instructor inherit common information from User, while providing their own implementations for roles and details.
-
+---
 🏗️ Project Structure
 OnlineCoursePlatform/
 │
@@ -211,6 +211,7 @@ OnlineCoursePlatform/
 ├── mysql-connector-j-8.x.x.jar
 │
 └── README.md
+---
 📂 Important Classes
 MainApp.java
 
@@ -631,17 +632,28 @@ Working with PreparedStatement
 Working with ResultSet
 Building menu-driven applications
 Using Git and GitHub for collaboration
+---
 👩‍💻 Team Members
 Manognya Donthi
+---
 Kalva Hasini
+---
 Archana Bhashaveni
+---
 Chintala Hasini
+---
 Andhe SindhuPriya
+---
 Chundu Mrudula
+---
 Gundelli Varshitha
+---
 E SaiRakshitha
+---
 B.Tech – Computer Science Engineering
+---
 🤝 Collaboration
+---
 
 This project is developed as a collaborative academic project using:
 
