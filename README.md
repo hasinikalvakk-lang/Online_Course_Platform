@@ -147,6 +147,7 @@ Java Application
        │
        ▼
 Online Course Platform Database
+
 The DBConnection.java class is responsible for establishing the connection between Java and MySQL.
 
 Example connection details:
@@ -156,8 +157,11 @@ Connection con = DBConnection.getConnection();
 The application uses:
 
 Connection
+
 PreparedStatement
+
 ResultSet
+
 SQLException
 
 to perform database operations.
@@ -282,9 +286,13 @@ Handles user-related database operations.
 Functions may include:
 
 Fetching users
+
 Student login
+
 Instructor login
+
 Retrieving user information
+
 EnrollmentManager.java
 
 Handles student course enrollment.
@@ -292,9 +300,13 @@ Handles student course enrollment.
 Responsibilities include:
 
 Enrolling students
+
 Storing enrollment information
+
 Viewing enrolled courses
+
 Managing learning progress
+
 User.java
 
 Provides common user information and functionality.
@@ -302,9 +314,13 @@ Provides common user information and functionality.
 Common properties include:
 
 Name
+
 Age
+
 User ID
+
 Password
+
 Student.java
 
 Represents a student.
@@ -312,10 +328,15 @@ Represents a student.
 Features include:
 
 Course information
+
 Address
+
 Learning progress
+
 Copy constructor
+
 equals() overriding
+
 Instructor.java
 
 Represents an instructor.
@@ -323,8 +344,11 @@ Represents an instructor.
 Contains:
 
 Instructor details
+
 Specialization
+
 Course management functionality
+
 Address.java
 
 Represents a student's address.
@@ -338,9 +362,13 @@ Defines course management operations using an interface.
 Methods include:
 
 insert()
+
 update()
+
 delete()
+
 fetch()
+
 PaymentGateway.java
 
 Defines payment functionality.
@@ -354,8 +382,11 @@ Custom exception used to validate invalid course data.
 Examples:
 
 Course cannot be null
+
 Course name cannot be empty
+
 Course price cannot be negative
+
 🔄 Application Flow
                     ┌──────────────────────┐
                     │       MainApp        │
@@ -403,7 +434,9 @@ git clone https://github.com/hasinikalvakk-lang/Online_Course_Platform.git
 Open the project in:
 
 Eclipse IDE
+
 IntelliJ IDEA
+
 VS Code
 3. Create the MySQL Database
 
@@ -420,8 +453,11 @@ USE online_course_platform;
 Create the required tables:
 
 users
+
 courses
+
 enrollments
+
 4. Add MySQL Connector/J
 
 Download and add the MySQL Connector/J .jar file to the project build path.
@@ -475,10 +511,15 @@ The console will display the main menu.
 The database contains sample users for demonstration.
 
 👨‍🎓 Student
+
 User ID: S101
+
 Password: 1234
+
 👨‍🏫 Instructor
+
 User ID: I101
+
 Password: 1234
 
 Login credentials depend on the data available in the MySQL database.
@@ -502,9 +543,13 @@ The platform contains example courses such as:
 
 Course	Price
 Java Programming	₹500
+
 Python Programming	₹600
+
 Web Development	₹800
+
 Database Management	₹700
+
 Data Structures	₹900
 
 Course information is stored and retrieved from the MySQL database.
@@ -532,9 +577,13 @@ Enrollment Successful
 Each enrollment can store:
 
 Enrollment ID
+
 Student ID
+
 Course ID
+
 Learning Progress
+
 💳 Payment
 
 The payment functionality is currently implemented as a simulation.
@@ -542,12 +591,15 @@ The payment functionality is currently implemented as a simulation.
 When a student selects a course for payment:
 
 The course is selected
+
 Course price is displayed
+
 Payment success message is shown
 
 Example:
 
 Course: Java Programming
+
 Amount: ₹500
 
 Payment processed successfully!
@@ -559,6 +611,7 @@ No real payment gateway is currently integrated.
 The project performs database operations using JDBC.
 
 Insert Course
+
 Java Application
       ↓
 PreparedStatement
@@ -566,7 +619,9 @@ PreparedStatement
 INSERT INTO courses
       ↓
 MySQL Database
+
 Fetch Course
+
 Java Application
       ↓
 SELECT Query
@@ -574,25 +629,33 @@ SELECT Query
 ResultSet
       ↓
 Course Object
+
 Update Course
+
 Java Application
       ↓
 UPDATE courses
       ↓
 MySQL Database
+
 Delete Course
+
 Java Application
       ↓
 DELETE FROM courses
       ↓
 MySQL Database
+
 🔒 Exception Handling
 
 The project handles exceptions such as:
 
 Invalid course information
+
 Database connection errors
+
 SQL exceptions
+
 Invalid user input
 
 Custom exception:
@@ -602,7 +665,9 @@ InvalidCourseException
 Example validation:
 
 Course name cannot be empty.
+
 Course price cannot be negative.
+
 Course cannot be null.
 ⚠️ Current Limitations
 
